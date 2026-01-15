@@ -1,0 +1,55 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "scala",
+      "request": "launch",
+      "name": "Main",
+      "mainClass": "Main",
+      "buildTarget": "file:/home/david/scala_play/hello-world/?id=hello-world",
+      "args": [],
+      "jvmOptions": [],
+      "env": {}
+    },
+    {
+      "type": "scala",
+      "request": "launch",
+      "name": "Main2",
+      "mainClass": "Main2",
+      "buildTarget": "file:/home/david/scala_play/hello-world/?id=hello-world",
+      "args": [],
+      "jvmOptions": [],
+      "env": {}
+    },
+    {
+      "type": "scala",
+      "request": "launch",
+      "name": "Main3",
+      "mainClass": "Main3",
+      "buildTarget": "file:/home/david/scala_play/hello-world/?id=hello-world",
+      "args": [],
+      "jvmOptions": [],
+      "env": {}
+    },
+    {
+      "type": "scala",
+      "request": "launch",
+      "name": "Main4",
+      "mainClass": "Main4",
+      "buildTarget": "file:/home/david/scala_play/hello-world/?id=hello-world",
+      "args": [],
+      "jvmOptions": [],
+      "env": {}
+    },
+    {
+      "type": "scala",
+      "request": "launch",
+      "name": "Main5",
+      "mainClass": "Main5",
+      "buildTarget": "file:/home/david/scala_play/hello-world/?id=hello-world",
+      "args": [],
+      "jvmOptions": [],
+      "env": {}
+    }
+  ]
+}
