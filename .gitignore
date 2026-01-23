@@ -1,0 +1,7 @@
+clique_detection_test_networks
+/.bloop
+hello-world/project
+.metals
+.vscode
+.venv
+target

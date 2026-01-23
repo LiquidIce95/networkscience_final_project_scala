@@ -50,6 +50,36 @@
       "args": [],
       "jvmOptions": [],
       "env": {}
+    },
+    {
+      "type": "scala",
+      "request": "launch",
+      "name": "Main6",
+      "mainClass": "Main6",
+      "buildTarget": "file:/home/david/scala_play/hello-world/?id=hello-world",
+      "args": [],
+      "jvmOptions": [],
+      "env": {}
+    },
+    {
+      "type": "scala",
+      "request": "launch",
+      "name": "MasterAlgoMain5",
+      "mainClass": "MasterAlgoMain5",
+      "buildTarget": "file:/home/david/scala_play/hello-world/?id=hello-world",
+      "args": [],
+      "jvmOptions": [],
+      "env": {}
+    },
+    {
+      "type": "scala",
+      "request": "launch",
+      "name": "Main7",
+      "mainClass": "Main7",
+      "buildTarget": "file:/home/david/scala_play/hello-world/?id=hello-world",
+      "args": [],
+      "jvmOptions": [],
+      "env": {}
     }
   ]
 }
