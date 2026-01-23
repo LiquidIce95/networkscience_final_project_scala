@@ -1581,7 +1581,7 @@ def master_component_extraction_with_iterative_edge_deletion(
 
 def run_experiment_suite_over_multiplex_folders() -> None:
 	"""
-	Run the full experiment suite over all multiplex folders under ./test_networks.
+	Run the full experiment suite over all multiplex folders under ./clique_detection_test_networks.
 
 	For each multiplex folder:
 	- load all packed layers
