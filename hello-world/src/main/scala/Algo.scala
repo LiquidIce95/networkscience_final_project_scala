@@ -699,7 +699,7 @@ object Algo {
 		)
 
 		val root: Path = projectRoot()
-		val resultsDir: Path = root.resolve("experiment_results")
+		val resultsDir: Path = root.resolve("experiment_results2")
 		Files.createDirectories(resultsDir)
 		val resultsPath: Path = resultsDir.resolve("scala_results_algo_performance")
 
@@ -757,6 +757,7 @@ object Algo {
 		val countsChunkSize: Int = 1 << 27
 		val layers: Int = 10
 
+		//change this dir to point to your custom test suite of test networks
 		val baseDir: Path = projectRoot().resolve("clique_detection_test_networks")
 		if (!Files.exists(baseDir)) {
 			println("No multiplex folders found in test_networks")
@@ -821,7 +822,7 @@ object Algo {
 			// ----------------------------
 			// Timing summary
 			// ----------------------------
-			val resultsDir: Path = projectRoot().resolve("experiment_results")
+			val resultsDir: Path = projectRoot().resolve("experiment_results2")
 			Files.createDirectories(resultsDir)
 			val timePath: Path = resultsDir.resolve("scala_time_performance")
 

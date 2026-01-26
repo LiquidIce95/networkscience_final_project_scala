@@ -1491,9 +1491,9 @@ def analyze_detection_against_ground_truth(
 		str(det_clique_sizes_count)
 	]
 
-	results_dir: str = os.path.join(os.getcwd(), "experiment_results")
+	results_dir: str = os.path.join(os.getcwd(), "experiment_results2")
 	os.makedirs(results_dir, exist_ok=True)
-	results_path: str = os.path.join(results_dir, "python_results_algo_performance")
+	results_path: str = os.path.join(results_dir, "python_results_algo_performance2")
 
 	write_header: bool = not os.path.exists(results_path)
 
@@ -1506,7 +1506,7 @@ def analyze_detection_against_ground_truth(
 
 
 
-def master_component_extraction_with_iterative_edge_deletion(
+def clique_detection(
 	number_of_vertices: int,
 	layer_edge_presence_counts: LayerEdgePresenceCounts,
 	minimum_layer_count_threshold: int
@@ -1586,7 +1586,7 @@ def run_experiment_suite_over_multiplex_folders() -> None:
 	For each multiplex folder:
 	- load all packed layers
 	- flatten to per-edge layer counts
-	- run master component extraction
+	- run clique_detection
 	- load true cliques
 	- compute boolean exact-recovery checks and print detailed analysis metrics
 	- print timing breakdown
@@ -1600,6 +1600,7 @@ def run_experiment_suite_over_multiplex_folders() -> None:
 	minimum_layer_count_threshold: int = 4
 	count_storage_chunk_size_in_edges: int = 1 << 20
 
+	### set base_Directory_path to your folder containing the test networks
 	base_directory_path: str = os.path.join(os.getcwd(), "clique_detection_test_networks")
 	multiplex_loader: MultiplexNetworkFolderLoader = MultiplexNetworkFolderLoader(base_directory_path=base_directory_path)
 
@@ -1631,7 +1632,7 @@ def run_experiment_suite_over_multiplex_folders() -> None:
 		flatten_elapsed_seconds: float = end_flatten_time_seconds - start_flatten_time_seconds
 
 		start_algorithm_time_seconds: float = time.perf_counter()
-		detected_components_all: List[Set[int]] = master_component_extraction_with_iterative_edge_deletion(
+		detected_components_all: List[Set[int]] = clique_detection(
 			number_of_vertices=number_of_vertices,
 			layer_edge_presence_counts=layer_edge_presence_counts,
 			minimum_layer_count_threshold=minimum_layer_count_threshold
@@ -1664,9 +1665,10 @@ def run_experiment_suite_over_multiplex_folders() -> None:
 		# ----------------------------
 		# Timing summary (append + print schema)
 		# ----------------------------
-		results_dir: str = os.path.join(os.getcwd(), "experiment_results")
+		### set results_dir and time_path
+		results_dir: str = os.path.join(os.getcwd(), "experiment_results2")
 		os.makedirs(results_dir, exist_ok=True)
-		time_path: str = os.path.join(results_dir, "python_time_performance")
+		time_path: str = os.path.join(results_dir, "python_time_performance2")
 
 		time_header_fields: List[str] = [
 			"test_network",
@@ -1778,7 +1780,7 @@ def run_experiment_over_empirical_ml_network() -> tuple[int, list[SymmetricPacke
 		chunk_size_in_edges=count_storage_chunk_size_in_edges
 	)
 
-	detected_components_all: list[set[int]] = master_component_extraction_with_iterative_edge_deletion(
+	detected_components_all: list[set[int]] = clique_detection(
 		number_of_vertices=number_of_vertices,
 		layer_edge_presence_counts=layer_edge_presence_counts,
 		minimum_layer_count_threshold=minimum_layer_count_threshold
@@ -1975,18 +1977,7 @@ def plot_detected_cliques_on_empirical_ml_network(
 	return detected_components, output_figure_path, output_grouped_figure_path
 
 
-def main() -> None:
-	"""
-	Program entrypoint.
-
-	@param
-		None.
-
-	@return
-		None. Runs run_experiment_suite_over_multiplex_folders().
-	"""
-	run_experiment_suite_over_multiplex_folders()
 
 
 if __name__ == "__main__":
-	plot_detected_cliques_on_empirical_ml_network()
+	run_experiment_suite_over_multiplex_folders()

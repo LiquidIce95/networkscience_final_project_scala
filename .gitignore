@@ -5,3 +5,5 @@ hello-world/project
 .vscode
 .venv
 target
+metals.lock.db
+.metals/*
